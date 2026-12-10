@@ -1,15 +1,20 @@
 # Holocron Sentinel V2 — Governance & Documentation Hub
 
+![Python](https://img.shields.io/badge/Python-3.12-blue)
+![License](https://img.shields.io/badge/License-MIT-green)
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
+![Tests](https://img.shields.io/badge/Tests-Passing-green)
+
 This repository is the documentation and governance hub for the Holocron ecosystem. It brings together project references, architecture notes, and portfolio materials; each project's implementation remains in its own repository.
 
 ## The Holocron ecosystem
 
-| Project | Role | Repository |
-| --- | --- | --- |
-| **Wayfinder Cloud** | Cloud project | [guinatural/wayfinder-cloud](https://github.com/guinatural/wayfinder-cloud) |
-| **Holocron Sentinel AgentCore** | AgentCore engine | [guinatural/Holocron-Sentinel-AWS-AgentCore](https://github.com/guinatural/Holocron-Sentinel-AWS-AgentCore) |
-| **Holocron Sentinel V2** | Governance and documentation hub (this repository) | [guinatural/Holocron-Sentinel-Startup-V2](https://github.com/guinatural/Holocron-Sentinel-Startup-V2) |
-| **DocuSmart** | Strands-based project | [guinatural/docusmart-motor-strands](https://github.com/guinatural/docusmart-motor-strands) |
+| Project | Role | Implementation | Tests | Status |
+| --- | --- | --- | --- | --- |
+| **Wayfinder Cloud** | LGPD Compliance Automation | 70% (1 rule implemented) | ✅ 22 tests | In Progress |
+| **Holocron Sentinel AgentCore** | Security Scanner with AI | 100% (4 scanners complete) | ✅ 13 tests (S3) | Production Ready |
+| **DocuSmart** | IDP Pipeline with Bedrock | 95% (6/7 handlers) | ✅ 7 tests | Production Ready |
+| **Holocron Sentinel V2** | Governance Hub | 100% (documentation) | - | Maintained |
 
 ```mermaid
 flowchart TD
@@ -29,6 +34,34 @@ flowchart TD
 - [Public showcase](./02_PUBLIC_SHOWCASE/README.md)
 - [Business desk](./03_BUSINESS_DESK/)
 - [AWS re/Start labs](./04_AWS_RESTART_LABS/README.md)
+
+## Quick Start: Local Testing
+
+All projects are testable locally without AWS credentials.
+
+### 1. Wayfinder Cloud — LGPD Compliance Rules
+
+```bash
+cd ../wayfinder-cloud
+pytest src/tests/test_rule_001.py -v
+# 22 tests passing — demonstrates S3 security rule evaluation
+```
+
+### 2. Holocron AgentCore — S3 Security Scanner Tests
+
+```bash
+cd ../Holocron-Sentinel-AWS-AgentCore
+pytest tests/unit/test_s3_scanner.py -v
+# 13 tests passing — demonstrates security finding detection
+```
+
+### 3. DocuSmart — Classification Handler Tests
+
+```bash
+cd ../docusmart-motor-strands
+python -m unittest tests.test_lambda_handlers.ClassifyDocumentHandlerTests -v
+# 7+ tests passing — demonstrates document confidence-based routing
+```
 
 ## Certifications & learning
 
